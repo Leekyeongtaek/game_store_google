@@ -18,6 +18,53 @@
 
 <br>
 
+## 할인 게임 검색 쿼리 최적화 (fetch join, exists, batch size, N+1)
+**게임 데이터 정보**
+- game: 555 행
+- game_discount: 268 행
+- game_genre: 815 행, UNIQUE KEY(game_id, genre_id)
+
+**동작 순서**
+1. **fetch join:** 일대일 관계인 game_discount를 join해 할인 중인 게임(약 268개)만 대상으로 삼고, 즉시 조회 하며 페이징 유지
+2. **exists:** game(1):game_genre(N) 관계라 join하면 게임 행이 중복되어 페이징 정합성이 깨지므로, exists로 게임마다 조건에 맞는 행이 있는지만 확인
+3. **batch size:** DTO 변환 시 game(1):N인 일대다 엔티티 데이터를 `default_batch_fetch_size`로 IN 쿼리로 실행 해 N+1을 방지
+4. **OSIV 옵션:** false 적용으로 default_batch_fetch_size 대상은 @Transactional 내에서 조회 하도록 처리
+
+| 설정 (페이징 18개 조회)| 실행된 쿼리 수 |
+|---|---|
+| batch size 미적용 | 할인 게임 조회 1번 + 게임별 플랫폼 조회 18번|
+| batch size 적용 | 할인 게임 조회 1번 + 플랫폼 IN 쿼리 1번|
+```java
+public PageImpl<GamePromotionResponse> searchPromotionGame(Pageable pageable, GameDiscountSearchCondition condition) {
+
+    List<Game> games = queryFactory.select(game)
+            .from(game)
+            .join(game.gameDiscount, gameDiscount).fetchJoin()
+            .where(genreCondition(condition.getGenreIds())
+                    // ... 플랫폼, 타입, 가격 조건 생략
+             )
+            .offset(pageable.getOffset())
+            .limit(pageable.getPageSize())
+            .fetch();
+    
+    List<GamePromotionResponse> contents = games.stream()
+            .map(GamePromotionResponse::new)
+            .toList();
+    
+    // return ...
+}
+
+private BooleanExpression genreCondition(List<Long> genreIds) {
+    return JPAExpressions
+            .selectOne()
+            .from(gameGenre)
+            .where( // UNIQUE KEY 인덱스 조회 적용
+                    gameGenre.game.id.eq(game.id),
+                    gameGenre.genre.id.in(genreIds)
+            ).exists();
+}
+```# game_store_google
+
 ## 할인 게임 검색 쿼리 조회 방식에 따른 API 성능 지표 비교
 
 **비교 대상**
@@ -73,63 +120,13 @@ public PageImpl<GamePromotionResponse> searchPromotionGameProjection(...) {
     List<GamePromotionRow> rows = queryFactory
             .select(Projections.constructor(GamePromotionRow.class,
                         game.id, game.name, game.price
-                        // 생략...
+                        // ...
                     )
             ).from(game)
-            // 생략...
+            // ...
 
     // 플랫폼 데이터 조회 후 조립 + GamePromotionResponse로 변환해 반환하는 코드 생략
 }
 ```
 
-
 테스트 스크립트: [k6/gameBench.js](./k6/gameBench.js)
-
-<br>
-
-## 할인 게임 검색 쿼리 최적화 (fetch join, exists, batch size, N+1)
-**게임 데이터 정보**
-- game: 555 행
-- game_discount: 268 행
-- game_genre: 815 행, UNIQUE KEY(game_id, genre_id)
-
-**동작 순서**
-1. **fetch join:** 일대일 관계인 game_discount를 join해 할인 중인 게임(약 268개)만 대상으로 삼고, 즉시 조회 하며 페이징 유지
-2. **exists:** game(1):game_genre(N) 관계로 join을 사용하면 인한 페이징 정합성 문제 발생. exists를 사용해 게임마다 조건에 맞는 행이 있는지만 확인
-3. **batch size:** DTO 변환 시 game(1):N인 일대다 엔티티 데이터를 `default_batch_fetch_size`로 IN 쿼리로 실행 해 N+1을 방지
-4. **OSIV 옵션:** false 적용으로 default_batch_fetch_size 대상은 @Transactional 내에서 조회 하도록 처리
-
-| 설정 (페이징 18개 조회)| 실행된 쿼리 수 |
-|---|---|
-| batch size 미적용 | 할인 게임 조회 1번 + 게임별 18번|
-| batch size 적용 | 할인 게임 조회 1번 + 플랫폼 IN 쿼리 1번|
-```java
-public PageImpl<GamePromotionResponse> searchPromotionGame(Pageable pageable, GameDiscountSearchCondition condition) {
-
-    List<Game> games = queryFactory.select(game)
-            .from(game)
-            .join(game.gameDiscount, gameDiscount).fetchJoin()
-            .where(genreCondition(condition.getGenreIds())
-                    // ... 플랫폼, 타입, 가격 조건 생략
-             )
-            .offset(pageable.getOffset())
-            .limit(pageable.getPageSize())
-            .fetch();
-    
-    List<GamePromotionResponse> contents = games.stream()
-            .map(GamePromotionResponse::new)
-            .toList();
-    
-    // return ...
-}
-
-private BooleanExpression genreCondition(List<Long> genreIds) {
-    return JPAExpressions
-            .selectOne()
-            .from(gameGenre)
-            .where( // UNIQUE KEY 인덱스 조회 적용
-                    gameGenre.game.id.eq(game.id),
-                    gameGenre.genre.id.in(genreIds)
-            ).exists();
-}
-```# game_store_google
