@@ -90,8 +90,8 @@ public PageImpl<GamePromotionResponse> searchPromotionGameProjection(Pageable pa
 
 | 설정 (페이징 18개 조회)| 실행된 쿼리 수 |
 |---|---|
-| batch size 미적용 | 할인 게임 조회 1번 + 게임별 플랫폼 조회 18번|
-| batch size 적용 | 할인 게임 조회 1번 + 플랫폼 목록 IN 쿼리 1번|
+| batch size 미적용 | 할인 게임 조회 1번 + 게임별 18번|
+| batch size 적용 | 할인 게임 조회 1번 + 플랫폼 IN 쿼리 1번|
 ```java
 public PageImpl<GamePromotionResponse> searchPromotionGame(Pageable pageable, GameDiscountSearchCondition condition) {
     List<Game> games = queryFactory.select(game)
