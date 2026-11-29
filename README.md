@@ -16,7 +16,29 @@
 ## 테이블 ERD
 ![게임스토어 ERD](./images/game-store.png)
 
+<br>
+
 ## 할인 게임 검색 쿼리 조회 방식에 따른 API 성능 지표 비교
+
+```java
+// 엔티티 조회: 영속성 컨텍스트에 엔티티가 올라가고, 프론트에서 쓰이지 않는 필드 값도 전부 조회
+public PageImpl<GamePromotionResponse> searchPromotionGame(Pageable pageable, GameDiscountSearchCondition condition) {
+    List<Game> games = queryFactory.select(game)
+            .from(game)
+            .join(game.gameDiscount, gameDiscount).fetchJoin()
+            //...
+}
+
+// DTO 조회 (프로젝션) 방식: 프론트에서 필요한 필드 값만 뽑아서 DTO로 조회
+public PageImpl<GamePromotionResponse> searchPromotionGameProjection(Pageable pageable, GameDiscountSearchCondition condition) {
+    List<GamePromotionRow> rows = queryFactory
+            .select(Projections.constructor(
+                            GamePromotionRow.class, game.id, game.name, game.price
+                            // ...game 필드
+                    ).from(game)
+            //...
+}
+```
 
 **비교 대상**
 
