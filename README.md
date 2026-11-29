@@ -76,6 +76,8 @@ public PageImpl<GamePromotionResponse> searchPromotionGameProjection(Pageable pa
 
 테스트 스크립트: [k6/gameBench.js](./k6/gameBench.js)
 
+<br>
+
 ## 할인 게임 검색 쿼리 최적화 (fetch join, exists, batch size, N+1)
 **게임 데이터 정보**
 - game: 555 행
