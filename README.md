@@ -27,7 +27,7 @@ public PageImpl<GamePromotionResponse> searchPromotionGame(...) {
     List<Game> games = queryFactory.select(game)
             .from(game)
             .join(game.gameDiscount, gameDiscount).fetchJoin()
-            //...
+    //...
 }
 
 // DTO 조회 (프로젝션) 방식: 프론트에서 필요한 필드 값만 뽑아서 DTO로 조회
@@ -38,7 +38,7 @@ public PageImpl<GamePromotionResponse> searchPromotionGameProjection(...) {
                             GamePromotionRow.class, game.id, game.name, game.price
                             // ...game 필드
                     ).from(game)
-            //...
+                    //...
 }
 ```
 

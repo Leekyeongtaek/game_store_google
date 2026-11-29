@@ -80,7 +80,7 @@
     </div>
 
     <div id="imagePreviewContainer" class="image-preview-container">
-        <img th:if="${game.coverImage != null}" th:src="@{${cdnUrl} + ${game.coverImage}}" alt="Current Cover Image">
+        <img th:if="${game.coverImage != null}" th:src="${game.coverImage}" alt="Current Cover Image">
         <span th:if="${game.coverImage == null}">커버 이미지가 없습니다.</span>
     </div>
 

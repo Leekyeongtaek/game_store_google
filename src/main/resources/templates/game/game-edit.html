@@ -85,7 +85,7 @@
                    onchange="previewImage(event, 'coverImagePreview')">
             <div id="coverImagePreview" class="image-preview-container">
                 <div class="image-preview-placeholder">
-                    <img th:if="${game.coverImageUrl != null}" th:src="@{${cdnUrl} + ${game.coverImageUrl}}"
+                    <img th:if="${game.coverImageUrl != null}" th:src="${game.coverImageUrl}}"
                          alt="Current Cover Image">
                     <span th:if="${game.coverImageUrl == null}">이미지를 업로드하세요</span>
                 </div>
