@@ -60,7 +60,8 @@
 // 엔티티 조회: 영속성 컨텍스트에 엔티티가 올라가고, 프론트에서 쓰이지 않는 필드 값도 전부 조회
 public PageImpl<GamePromotionResponse> searchPromotionGame(...) {
 
-    List<Game> games = queryFactory.select(game)
+    List<Game> games = queryFactory
+            .select(game)
             .from(game)
             .join(game.gameDiscount, gameDiscount).fetchJoin()
     //...
@@ -75,6 +76,8 @@ public PageImpl<GamePromotionResponse> searchPromotionGameProjection(...) {
                     // ...game 필드
             ).from(game)
             //...
+
+    // 플랫폼 데이터 조회 후 조립 + GamePromotionResponse로 변환해 반환하는 코드 생략
 }
 ```
 
