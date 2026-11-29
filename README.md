@@ -1,7 +1,7 @@
 # Game-Store 프로젝트
 
 ## 운영 서버 주소
-- [운영 서버 바로가기](https://game-store-181113656291.asia-northeast1.run.app/games/)
+- [운영 서버 바로가기](https://game-store-181113656291.asia-northeast1.run.app/games/search-promotion)
 
 ## 기술 스택
 | 구분 | 기술 |
