@@ -35,10 +35,10 @@ public PageImpl<GamePromotionResponse> searchPromotionGameProjection(...) {
 
     List<GamePromotionRow> rows = queryFactory
             .select(Projections.constructor(
-                            GamePromotionRow.class, game.id, game.name, game.price
-                            // ...game 필드
-                    ).from(game)
-                    //...
+                    GamePromotionRow.class, game.id, game.name, game.price
+                    // ...game 필드
+            ).from(game)
+            //...
 }
 ```
 
