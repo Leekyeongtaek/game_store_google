@@ -20,28 +20,6 @@
 
 ## 할인 게임 검색 쿼리 조회 방식에 따른 API 성능 지표 비교
 
-```java
-// 엔티티 조회: 영속성 컨텍스트에 엔티티가 올라가고, 프론트에서 쓰이지 않는 필드 값도 전부 조회
-public PageImpl<GamePromotionResponse> searchPromotionGame(...) {
-
-    List<Game> games = queryFactory.select(game)
-            .from(game)
-            .join(game.gameDiscount, gameDiscount).fetchJoin()
-    //...
-}
-
-// DTO 조회 (프로젝션) 방식: 프론트에서 필요한 필드 값만 뽑아서 DTO로 조회
-public PageImpl<GamePromotionResponse> searchPromotionGameProjection(...) {
-
-    List<GamePromotionRow> rows = queryFactory
-            .select(Projections.constructor(
-                    GamePromotionRow.class, game.id, game.name, game.price
-                    // ...game 필드
-            ).from(game)
-            //...
-}
-```
-
 **비교 대상**
 
 | 구분 | 엔티티 조회 | DTO 조회 (프로젝션) |
@@ -75,6 +53,31 @@ public PageImpl<GamePromotionResponse> searchPromotionGameProjection(...) {
 | p99 | 1.18s | 446.80ms | 62% 감소 |
 | 최대 | 2.95s | 1.30s | 56% 감소 |
 | 에러율 | 0% | 0% | - |
+
+**간략 코드**
+
+```java
+// 엔티티 조회: 영속성 컨텍스트에 엔티티가 올라가고, 프론트에서 쓰이지 않는 필드 값도 전부 조회
+public PageImpl<GamePromotionResponse> searchPromotionGame(...) {
+
+    List<Game> games = queryFactory.select(game)
+            .from(game)
+            .join(game.gameDiscount, gameDiscount).fetchJoin()
+    //...
+}
+
+// DTO 조회 (프로젝션) 방식: 프론트에서 필요한 필드 값만 뽑아서 DTO로 조회
+public PageImpl<GamePromotionResponse> searchPromotionGameProjection(...) {
+
+    List<GamePromotionRow> rows = queryFactory
+            .select(Projections.constructor(
+                    GamePromotionRow.class, game.id, game.name, game.price
+                    // ...game 필드
+            ).from(game)
+            //...
+}
+```
+
 
 테스트 스크립트: [k6/gameBench.js](./k6/gameBench.js)
 
