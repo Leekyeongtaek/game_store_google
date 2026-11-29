@@ -63,7 +63,7 @@ private BooleanExpression genreCondition(List<Long> genreIds) {
                     gameGenre.genre.id.in(genreIds)
             ).exists();
 }
-```# game_store_google
+```
 
 ## 할인 게임 검색 쿼리 조회 방식에 따른 API 성능 지표 비교
 
