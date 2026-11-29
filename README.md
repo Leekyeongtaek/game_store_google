@@ -71,11 +71,12 @@ public PageImpl<GamePromotionResponse> searchPromotionGame(...) {
 public PageImpl<GamePromotionResponse> searchPromotionGameProjection(...) {
 
     List<GamePromotionRow> rows = queryFactory
-            .select(Projections.constructor(
-                    GamePromotionRow.class, game.id, game.name, game.price
-                    // ...game 필드
+            .select(Projections.constructor(GamePromotionRow.class,
+                        game.id, game.name, game.price
+                        // 생략...
+                    )
             ).from(game)
-            //...
+            // 생략...
 
     // 플랫폼 데이터 조회 후 조립 + GamePromotionResponse로 변환해 반환하는 코드 생략
 }
