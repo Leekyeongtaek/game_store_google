@@ -86,7 +86,7 @@ public PageImpl<GamePromotionResponse> searchPromotionGameProjection(Pageable pa
 
 **동작 순서**
 1. **fetch join:** 일대일 관계인 game_discount를 join해 할인 중인 게임(약 268개)만 대상으로 삼고, 즉시 조회 하며 페이징 유지
-2. **exists:** 장르는 game(1):game_genre(N)이라서 join을 사용하면 일대다 특성으로 데이터 뻥튀기, 그러므로 exists로 대상 게임마다 조건에 맞는 행이 있는지만 확인
+2. **exists:** game(1):game_genre(N)이라서 join을 사용하면 일대다 관계로 인한 페이징 정합성 문제 발생. exists를 사용해 게임마다 조건에 맞는 행이 있는지만 확인
 3. **batch size:** DTO 변환 시 game(1):N인 일대다 엔티티 데이터를 `default_batch_fetch_size`로 IN 쿼리로 실행 해 N+1을 방지
 4. **OSIV 옵션:** false 적용으로 default_batch_fetch_size 대상은 @Transactional 내에서 조회 하도록 처리
 
