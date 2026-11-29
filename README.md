@@ -16,9 +16,7 @@
 ## 테이블 ERD
 ![게임스토어 ERD](./images/game-store.png)
 
-## 핵심
-
-### 할인 게임 검색 쿼리 조회 방식에 따른 API 성능 지표 비교
+## 할인 게임 검색 쿼리 조회 방식에 따른 API 성능 지표 비교
 
 **비교 대상**
 
@@ -56,7 +54,7 @@
 
 테스트 스크립트: [k6/gameBench.js](./k6/gameBench.js)
 
-### 할인 게임 검색 쿼리 최적화 (fetch join, exists, batch size, N+1)
+## 할인 게임 검색 쿼리 최적화 (fetch join, exists, batch size, N+1)
 **게임 데이터 정보**
 - game: 555 행
 - game_discount: 268 행
