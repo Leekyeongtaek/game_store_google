@@ -1,4 +1,5 @@
 # Game-Store 프로젝트
+- PlayStation 사이트를 참고해 만든, 할인 게임 관리 사이트 입니다.
 
 ## 운영 서버 주소
 - [운영 서버 바로가기](https://game-store-181113656291.asia-northeast1.run.app/games/search-promotion)
