@@ -89,6 +89,7 @@ private BooleanExpression genreCondition(List<Long> genreIds) {
 - Tomcat 스레드: 최대 200 (기본값) / DB 커넥션 풀: 최대 10 (기본값)
 - 데이터: 할인 게임 268개 전체 조회, 응답 크기 약 66KB로 동일
 - 부하: k6, 동시 사용자 0 → 200명 증가 후 1분 유지 (총 2분, 요청 간 대기 없음)
+    - 테스트 스크립트: [k6/gameBench.js](./k6/gameBench.js)
 
 **결과 지표**
 
@@ -129,5 +130,3 @@ public PageImpl<GamePromotionResponse> searchPromotionGameProjection(...) {
     // 플랫폼 데이터 조회 후 조립 + GamePromotionResponse로 변환해 반환하는 코드 생략
 }
 ```
-
-테스트 스크립트: [k6/gameBench.js](./k6/gameBench.js)
