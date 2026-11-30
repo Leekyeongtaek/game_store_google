@@ -7,9 +7,9 @@
 ## 기술 스택
 | 구분 | 기술 |
 |---|---|
-| Backend | Java 17, Spring Boot 3.5, Spring Data JPA, QueryDSL |
-| Frontend | Thymeleaf|
-| Database | MySQL 8.0.32|
+| Backend | Java, Spring Boot, JPA, QueryDSL |
+| Frontend | Thymeleaf |
+| Database | MySQL |
 | Infra | Google Cloud, TiDB Cloud|
 | Test | K6|
 | AI 도구 | Claude|
