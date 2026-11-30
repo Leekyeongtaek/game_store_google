@@ -86,7 +86,7 @@ private BooleanExpression genreCondition(List<Long> genreIds) {
 
 **테스트 조건**
 - 환경: MacBook Pro (8코어, 메모리 16GB)
-- JVM 힙: 768MB (Cloud Run 운영 사양과 동일) 서버 1대
+- JVM 힙: 테스트를 위해 768MB 1대 고정
 - Tomcat 스레드: 최대 200 (기본값) / DB 커넥션 풀: 최대 10 (기본값)
 - 데이터: 할인 게임 268개 전체 조회, 응답 크기 약 66KB로 동일
 - 부하: k6, 동시 사용자 0 → 200명 증가 후 1분 유지 (총 2분, 요청 간 대기 없음)
