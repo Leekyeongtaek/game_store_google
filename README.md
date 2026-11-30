@@ -8,7 +8,7 @@
 | 구분 | 기술 |
 |---|---|
 | Backend | Java, Spring Boot, JPA, QueryDSL |
-| Frontend | Thymeleaf, JavaScript |
+| Frontend | JavaScript, Thymeleaf |
 | Database | MySQL |
 | Infra | Google Cloud, TiDB Cloud|
 | Test | K6|
