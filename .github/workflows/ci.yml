@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD
 
 on:
   push:
@@ -9,7 +9,6 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-
     steps:
       - name: 코드 받기
         uses: actions/checkout@v4
@@ -20,10 +19,39 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Gradle 설정
+      - name: Gradle 설정 (캐시 포함)
         uses: gradle/actions/setup-gradle@v4
 
       - name: 테스트 실행
         run: |
           chmod +x gradlew
           ./gradlew test
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: 코드 받기
+        uses: actions/checkout@v4
+
+      - name: Google Cloud 인증 (Workload Identity Federation)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SA_EMAIL }}
+
+      - name: gcloud 설치
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Cloud Run 배포
+        run: |
+          gcloud run deploy game-store \
+            --source . \
+            --project game-store-portfolio \
+            --region asia-northeast1 \
+            --quiet
