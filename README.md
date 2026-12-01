@@ -70,7 +70,7 @@ private BooleanExpression genreCondition(List<Long> genreIds) {
 
 **비교 대상**
 
-| 구분 | 엔티티 조회 | DTO 조회 (프로젝션) |
+| 구분 | 엔티티 조회 | DTO 프로젝션 조회 |
 |---|---|---|
 | API | `GET /bench/promotion/entity` | `GET /bench/promotion/projection` |
 | 조회 방식 | Game 엔티티 전체 조회 → DTO 변환 | 화면에 필요한 7개 컬럼만 조회 → DTO 조립 |
@@ -93,7 +93,7 @@ private BooleanExpression genreCondition(List<Long> genreIds) {
 
 **결과 지표**
 
-| 지표 | 엔티티 조회 | DTO 조회 | 차이 |
+| 지표 | 엔티티 조회 | DTO Projection 조회 | 차이 |
 |---|---|---|---|
 | 초당 처리량 | 342.8건 | **1,279.4건** | **약 3.7배** |
 | 평균 | 401.37ms | 107.40ms | 73% 감소 |
