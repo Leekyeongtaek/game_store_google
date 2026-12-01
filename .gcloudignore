@@ -17,3 +17,5 @@ out/
 
 # QueryDSL 생성 코드 (빌드 때 다시 생성)
 src/main/generated/
+
+cleanup-policy.json
