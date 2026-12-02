@@ -21,9 +21,9 @@
 
 ## 할인 게임 검색 쿼리 최적화 (fetch join, exists, batch size, N+1)
 **게임 데이터 정보**
-- game: 555 행
-- game_discount: 268 행
-- game_genre: 815 행, UNIQUE KEY(game_id, genre_id)
+- game: 550 행
+- game_discount: 260 행
+- game_genre: 810 행, UNIQUE KEY(game_id, genre_id)
 
 **동작 순서**
 1. **fetch join:** 일대일 관계인 game_discount를 join해 할인 중인 게임(약 268개)만 대상으로 삼고, 즉시 조회 하며 페이징 유지
